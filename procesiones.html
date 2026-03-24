@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Vas a las procesiones conmigo? 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --morado-oscuro: #1a0030;
+      --morado-medio: #3d0070;
+      --morado-brillante: #7b2fbe;
+      --dorado: #d4a843;
+      --dorado-claro: #f0d080;
+      --rosa-corazon: #e066aa;
+      --blanco-suave: #f9f0ff;
+      --texto-luz: #fce8ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      background: radial-gradient(ellipse at 50% 0%, #3d0070 0%, #1a0030 50%, #0d001a 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--texto-luz);
+      position: relative;
+    }
+
+    /* ── Velas parpadeantes de fondo ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120px 200px at 15% 80%, rgba(212,168,67,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 80px 150px at 85% 75%, rgba(212,168,67,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 60px 100px at 50% 90%, rgba(212,168,67,0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Corazones flotantes ── */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(-10deg) scale(0.8); opacity: 0; }
+      10%  { opacity: 0.7; }
+      80%  { opacity: 0.4; }
+      100% { transform: translateY(-110vh) rotate(15deg) scale(1.1); opacity: 0; }
+    }
+
+    .heart:nth-child(1)  { left: 5%;  animation-duration: 9s;  animation-delay: 0s;    font-size: 1rem;   }
+    .heart:nth-child(2)  { left: 15%; animation-duration: 12s; animation-delay: 1.5s;  font-size: 1.6rem; }
+    .heart:nth-child(3)  { left: 28%; animation-duration: 8s;  animation-delay: 3s;    font-size: 0.9rem; }
+    .heart:nth-child(4)  { left: 40%; animation-duration: 14s; animation-delay: 0.8s;  font-size: 1.3rem; }
+    .heart:nth-child(5)  { left: 55%; animation-duration: 10s; animation-delay: 2.2s;  font-size: 1.1rem; }
+    .heart:nth-child(6)  { left: 68%; animation-duration: 11s; animation-delay: 4s;    font-size: 1.8rem; }
+    .heart:nth-child(7)  { left: 78%; animation-duration: 7s;  animation-delay: 1s;    font-size: 0.8rem; }
+    .heart:nth-child(8)  { left: 90%; animation-duration: 13s; animation-delay: 3.5s;  font-size: 1.4rem; }
+    .heart:nth-child(9)  { left: 22%; animation-duration: 16s; animation-delay: 6s;    font-size: 2rem;   }
+    .heart:nth-child(10) { left: 62%; animation-duration: 9s;  animation-delay: 5s;    font-size: 1.2rem; }
+    .heart:nth-child(11) { left: 48%; animation-duration: 15s; animation-delay: 7s;    font-size: 0.75rem;}
+    .heart:nth-child(12) { left: 35%; animation-duration: 10s; animation-delay: 2.8s;  font-size: 1.5rem; }
+
+    /* ── Layout principal ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 20px 40px;
+    }
+
+    /* ── Cabecera decorativa ── */
+    .deco-top {
+      text-align: center;
+      margin-bottom: 18px;
+      letter-spacing: 0.25em;
+      font-size: 0.7rem;
+      color: var(--dorado);
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* ── Foto procesión ── */
+    .photo-frame {
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .photo-frame::before,
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--dorado), var(--morado-brillante), var(--dorado-claro), var(--morado-brillante));
+      z-index: -1;
+      animation: borderGlow 4s ease-in-out infinite alternate;
+    }
+
+    .photo-frame::after {
+      filter: blur(8px);
+      opacity: 0.6;
+    }
+
+    @keyframes borderGlow {
+      0%   { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      object-fit: cover;
+      height: 220px;
+      filter: saturate(1.1) contrast(1.05);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(13,0,26,0.85));
+      border-radius: 0 0 16px 16px;
+      padding: 20px 12px 10px;
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--dorado-claro);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── Texto invitación ── */
+    .invite-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,168,67,0.25);
+      border-radius: 20px;
+      padding: 24px 22px 20px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      margin-bottom: 32px;
+      box-shadow: 0 0 40px rgba(123,47,190,0.2), inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+
+    .invite-hearts-deco {
+      font-size: 1.1rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 10px;
+      display: block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.08); }
+    }
+
+    .invite-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--dorado-claro);
+      margin-bottom: 10px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .invite-question {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--blanco-suave);
+      line-height: 1.3;
+      text-shadow: 0 0 20px rgba(224,102,170,0.4);
+    }
+
+    .invite-question span {
+      color: var(--rosa-corazon);
+    }
+
+    /* ── Zona de botones ── */
+    #buttons-area {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      min-height: 80px;
+    }
+
+    .btn {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 38px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-si {
+      background: linear-gradient(135deg, var(--dorado) 0%, #e0922a 100%);
+      color: #1a0030;
+      box-shadow: 0 4px 20px rgba(212,168,67,0.45), 0 0 0 0 rgba(212,168,67,0);
+      animation: siPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes siPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(212,168,67,0.45), 0 0 0 0 rgba(212,168,67,0.4); }
+      50%       { box-shadow: 0 4px 30px rgba(212,168,67,0.7), 0 0 0 8px rgba(212,168,67,0); }
+    }
+
+    .btn-si:active {
+      transform: scale(0.95);
+    }
+
+    .btn-no {
+      background: rgba(255,255,255,0.06);
+      color: var(--texto-luz);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    .btn-no:active {
+      transform: scale(0.95);
+    }
+
+    /* Cuando el No se posiciona de forma absoluta */
+    .btn-no.escaped {
+      position: fixed;
+      z-index: 999;
+      transition: top 0.35s cubic-bezier(.34,1.56,.64,1), left 0.35s cubic-bezier(.34,1.56,.64,1), font-size 0.3s, padding 0.3s;
+    }
+
+    /* ── Mensaje de éxito ── */
+    #mensaje {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeInUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mensaje-hearts {
+      font-size: 2.5rem;
+      margin-bottom: 14px;
+      display: block;
+      animation: bounceHearts 1s ease-out forwards;
+    }
+
+    @keyframes bounceHearts {
+      0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+      60%  { transform: scale(1.3) rotate(5deg); }
+      80%  { transform: scale(0.9) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .mensaje-texto {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--dorado-claro);
+      line-height: 1.45;
+      max-width: 310px;
+      text-shadow: 0 0 25px rgba(212,168,67,0.5);
+    }
+
+    .mensaje-sub {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--rosa-corazon);
+      opacity: 0.9;
+    }
+
+    /* ── Separador dorado ── */
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+      margin: 18px auto;
+    }
+
+    /* ── Footer corazones ── */
+    .footer-deco {
+      margin-top: auto;
+      padding-top: 24px;
+      font-size: 0.65rem;
+      color: rgba(212,168,67,0.35);
+      letter-spacing: 0.3em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Corazones flotantes -->
+  <div class="hearts-container">
+    <span class="heart">💜</span>
+    <span class="heart">🤍</span>
+    <span class="heart">💜</span>
+    <span class="heart">✨</span>
+    <span class="heart">💛</span>
+    <span class="heart">💜</span>
+    <span class="heart">🤍</span>
+    <span class="heart">💜</span>
+    <span class="heart">✨</span>
+    <span class="heart">💛</span>
+    <span class="heart">💜</span>
+    <span class="heart">🤍</span>
+  </div>
+
+  <div class="page">
+
+    <p class="deco-top">✦ Semana Santa · Guatemala ✦</p>
+
+    <!-- Foto de procesión -->
+    <div class="photo-frame">
+      <img src="procesion.jpg"
+        alt="Procesión Semana Santa Guatemala"
+        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Procesi%C3%B3n_de_Semana_Santa_en_Guatemala.jpg/800px-Procesi%C3%B3n_de_Semana_Santa_en_Guatemala.jpg'; this.onerror=null;"
+      />
+      <div class="photo-caption">Antigua Guatemala · Semana Santa</div>
+    </div>
+
+    <!-- Tarjeta de invitación -->
+    <div class="invite-card">
+      <span class="invite-hearts-deco">💜 ✦ 💜</span>
+      <p class="invite-title">Hay algo que te quiero preguntar…</p>
+      <div class="divider"></div>
+      <p class="invite-question">
+        ¿Te gustaría ir a ver las<br>
+        <span>procesiones</span> conmigo?
+      </p>
+    </div>
+
+    <!-- Botones -->
+    <div id="buttons-area">
+      <button class="btn btn-si" id="btn-si" onclick="respuestaSi()">Sí 💜</button>
+      <button class="btn btn-no" id="btn-no" onclick="respuestaNo()">No</button>
+    </div>
+
+    <!-- Mensaje -->
+    <div id="mensaje">
+      <span class="mensaje-hearts">💜💛💜</span>
+      <p class="mensaje-texto">"Sabía que dirías que sí a la primera"</p>
+      <p class="mensaje-sub">✦ Esto va a ser hermoso ✦</p>
+    </div>
+
+    <p class="footer-deco">💜 con amor · Guatemala 💜</p>
+
+  </div>
+
+  <script>
+    let noClicks = 0;
+    let siScale = 1;
+    let noScale = 1;
+
+    function respuestaSi() {
+      document.getElementById('buttons-area').style.display = 'none';
+      const msg = document.getElementById('mensaje');
+      msg.style.display = 'flex';
+    }
+
+    function respuestaNo() {
+      noClicks++;
+
+      // Escalas
+      siScale *= 1.10;
+      noScale *= 0.90;
+
+      const btnSi = document.getElementById('btn-si');
+      const btnNo = document.getElementById('btn-no');
+
+      // Aplicar escala al Sí
+      btnSi.style.transform = `scale(${siScale})`;
+      btnSi.style.transition = 'transform 0.3s ease';
+
+      // Hacer que el No "escape" a posición aleatoria
+      btnNo.classList.add('escaped');
+
+      const margin = 60;
+      const maxX = window.innerWidth  - margin * 2;
+      const maxY = window.innerHeight - margin * 2;
+
+      const randX = Math.floor(Math.random() * maxX) + margin / 2;
+      const randY = Math.floor(Math.random() * maxY) + margin / 2;
+
+      btnNo.style.left = randX + 'px';
+      btnNo.style.top  = randY + 'px';
+
+      // Escala para el No (usar font-size y padding proporcionales)
+      const baseFontSize = 1.25;
+      const basePadV = 14;
+      const basePadH = 38;
+
+      btnNo.style.fontSize   = (baseFontSize * noScale)  + 'rem';
+      btnNo.style.paddingTop    = (basePadV * noScale) + 'px';
+      btnNo.style.paddingBottom = (basePadV * noScale) + 'px';
+      btnNo.style.paddingLeft   = (basePadH * noScale) + 'px';
+      btnNo.style.paddingRight  = (basePadH * noScale) + 'px';
+
+      // Si es muy pequeño, esconde
+      if (noScale < 0.3) {
+        btnNo.style.opacity = '0';
+        btnNo.style.pointerEvents = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
